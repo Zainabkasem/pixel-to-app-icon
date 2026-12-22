@@ -29,6 +29,7 @@ export type Database = {
           variables: string
           verification_status: string
         }
+        ComputedFields: never
         Insert: {
           chapter_number?: number | null
           chapter_title: string
@@ -69,31 +70,32 @@ export type Database = {
       }
       physics_quizzes: {
         Row: {
-          answers: Json
+          answers: NonNullable<Json>
           created_at: string
           id: string
           level: string
-          questions: Json
+          questions: NonNullable<Json>
           result: Json | null
           submitted_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          answers: Json
+          answers: NonNullable<Json>
           created_at?: string
           id?: string
           level: string
-          questions: Json
+          questions: NonNullable<Json>
           result?: Json | null
           submitted_at?: string | null
           user_id: string
         }
         Update: {
-          answers?: Json
+          answers?: NonNullable<Json>
           created_at?: string
           id?: string
           level?: string
-          questions?: Json
+          questions?: NonNullable<Json>
           result?: Json | null
           submitted_at?: string | null
           user_id?: string
@@ -110,6 +112,7 @@ export type Database = {
           total_pages: number | null
           verification_status: string
         }
+        ComputedFields: never
         Insert: {
           edition_year?: number
           grade: string
@@ -142,6 +145,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           badges?: string[]
           focus_hours?: number | null
