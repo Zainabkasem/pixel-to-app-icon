@@ -1,4 +1,7 @@
 # Tasks
+- [ ] Expand the reference formula bank without inventing official textbook citations.
+- [ ] Restyle all screens with the requested light pastel palette and fix phone layouts.
+- [ ] Verify phone chat, navigation and formula search, and check desktop compatibility.
 - [ ] Compile every formula from all six official 2026 books with verified chapter/page citations. Blocker: the six exact-edition source books have not been verified.
 - [ ] Replace the starter-only vault with a database-backed six-grade catalogue, chapter/search filters and visible source-verification status.
 - [x] Build the post-grade dashboard and dedicated chat, photo solver, formula vault, quiz, focus and rewards views.

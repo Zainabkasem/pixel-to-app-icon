@@ -51,7 +51,7 @@ function App() {
 function Splash({ onStart }: { onStart: () => void }) {
   return (
     <section className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center px-6 py-10 text-center">
-      <img src={logo.url} alt="Zophysics logo" className="w-72 rounded-full animate-float drop-shadow-[0_0_30px_oklch(0.62_0.1_300/0.35)] sm:w-80" />
+      <img src={logo.url} alt="Zophysics logo" className="w-48 rounded-full animate-float shadow-glow sm:w-72" />
       <div className="mt-4 space-y-3 animate-rise">
         <p dir="rtl" className="text-xl font-bold leading-relaxed text-primary">
           أهلاً بك في زوفيزكس! رفيقك الذكي لدراسة الفيزياء خطوة بخطوة 🌟
@@ -65,7 +65,7 @@ function Splash({ onStart }: { onStart: () => void }) {
       </p>
       <Button
         onClick={onStart}
-        className="mt-6 rounded-full bg-gold px-12 py-4 text-lg font-bold text-primary-foreground shadow-glow transition-transform hover:scale-105 active:scale-95"
+        className="mt-6 h-auto min-h-12 rounded-full bg-gold px-12 py-4 text-lg font-bold text-primary-foreground shadow-glow transition-transform hover:scale-105 active:scale-95"
       >
         Start / ابدأ
       </Button>
@@ -101,7 +101,7 @@ function LevelPicker({ current, onPick }: { current: LevelId | null; onPick: (id
                 <Button
                   key={id}
                   onClick={() => onPick(id)}
-                  className={`flex items-center justify-between rounded-2xl border px-4 py-3.5 text-start transition-colors ${
+                  className={`grid h-auto min-h-14 grid-cols-[minmax(0,1fr)_auto] items-center gap-2 whitespace-normal rounded-2xl border px-4 py-3.5 text-start text-foreground transition-colors ${
                     current === id ? "border-primary bg-secondary" : "border-border bg-card hover:border-accent hover:bg-secondary"
                   }`}
                 >

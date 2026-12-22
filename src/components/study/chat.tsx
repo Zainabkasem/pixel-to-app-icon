@@ -28,6 +28,7 @@ export function Chat({ level, onChange, onExit, onReset, registerLeave, solver =
   });
   const endRef = useRef<HTMLDivElement>(null);
   const taRef = useRef<HTMLTextAreaElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const busy = status === "submitted" || status === "streaming";
   const [exitAction, setExitAction] = useState<"grade" | "exit" | "clear" | null>(null);
   const needsOath = useRef(false);
@@ -110,8 +111,7 @@ export function Chat({ level, onChange, onExit, onReset, registerLeave, solver =
 
   useEffect(() => {
     if (status === "ready" || status === "error") localStorage.setItem(chatKey(level), JSON.stringify(messages));
-    endRef.current?.scrollIntoView({ behavior: "smooth" });
-    if (status === "ready") taRef.current?.focus();
+    if (scrollRef.current) scrollRef.current.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
   }, [messages, status, level]);
 
   const send = () => {
@@ -127,34 +127,34 @@ export function Chat({ level, onChange, onExit, onReset, registerLeave, solver =
     : ["ما هو قانون نيوتن الثاني؟ مع مثال", "اشرح لي صفحة 34 من كتابي"];
 
   return (
-    <section className="mx-auto flex h-[calc(100dvh-10rem)] min-h-[500px] max-w-3xl flex-col">
-      <header className="flex items-center gap-3 border-b border-border bg-background/80 px-4 py-3 backdrop-blur">
+    <section className="chat-panel mx-auto flex max-w-3xl flex-col">
+      <header className="flex shrink-0 items-center gap-2 border-b border-border bg-muted/60 px-3 py-2 sm:px-4 sm:py-3">
         <img src={logo.url} alt="Zophysics" className="h-10 w-10 rounded-full" />
         <div className="min-w-0 flex-1">
           <p className="font-display text-lg font-bold leading-none text-primary">Zophysics <span className="ms-1 rounded-full bg-secondary px-2 py-0.5 font-sans text-[10px] font-medium text-primary">مجاني · Free</span></p>
-          <p dir="rtl" className="truncate text-start text-xs text-muted-foreground">{LEVELS[level].ar} · {LEVELS[level].en}</p>
+          <p dir="rtl" className="truncate text-start text-xs text-muted-foreground">{LEVELS[level].ar}<span className="hidden sm:inline"> · {LEVELS[level].en}</span></p>
         </div>
         {messages.length > 0 && (
           <Button variant="ghost" size="icon" onClick={() => requestExit("clear")} aria-label="New chat" title="New chat" className="shrink-0 rounded-full text-muted-foreground">
             <RotateCcw className="h-4 w-4" />
           </Button>
         )}
-        <Button variant="outline" size="sm" onClick={() => requestExit("grade")} className="shrink-0 gap-1.5 rounded-full text-xs">
-          <GraduationCap className="h-4 w-4 text-primary" /> تغيير المرحلة
+        <Button variant="outline" size="sm" aria-label="تغيير المرحلة" title="تغيير المرحلة" onClick={() => requestExit("grade")} className="shrink-0 gap-1.5 rounded-full px-2 text-xs sm:px-3">
+          <GraduationCap className="h-4 w-4 text-primary" /><span className="hidden sm:inline">تغيير المرحلة</span>
         </Button>
         <Button variant="ghost" size="icon" onClick={() => requestExit("exit")} aria-label="Exit chat" title="الخروج · Exit chat" className="shrink-0 rounded-full text-muted-foreground">
           <LogOut />
         </Button>
       </header>
 
-      <div className="flex-1 space-y-4 overflow-y-auto px-4 py-5">
+      <div ref={scrollRef} className="chat-scroll min-h-0 flex-1 space-y-4 overflow-y-auto px-3 py-4 sm:px-4">
         {messages.length === 0 && (
-          <div className="mt-10 text-center animate-rise">
-            <img src={logo.url} alt="" className="mx-auto w-40 opacity-90" />
+          <div className="mt-2 text-center animate-rise sm:mt-8">
+            <img src={logo.url} alt="" className="mx-auto w-20 rounded-full sm:w-32" />
             <p dir="rtl" className="mt-3 text-lg font-bold text-primary">{solver ? "حل المسائل بالصور" : "اسألني أي شيء في الفيزياء!"}</p>
-            <p className="text-sm text-muted-foreground">Physics only · Free for every Iraqi student</p>
+            <p className="hidden text-sm text-muted-foreground sm:block">Physics only · Free for every Iraqi student</p>
             <p dir="rtl" className="mt-1 text-xs text-muted-foreground">فيزياء فقط · مجاني بالكامل</p>
-            <div className="mt-6 flex flex-wrap justify-center gap-2">
+            <div className="mt-4 flex flex-wrap justify-center gap-2">
               {suggestions.map((s) => (
                 <Button key={s} dir="auto" onClick={() => sendMessage({ text: s })} variant="outline" className="h-auto whitespace-normal rounded-full border border-border bg-card px-4 py-2 text-sm hover:border-primary">
                   {s}
@@ -168,7 +168,7 @@ export function Chat({ level, onChange, onExit, onReset, registerLeave, solver =
           if (m.role === "user")
             return (
               <div key={m.id} className="flex justify-end">
-                <div dir="auto" className="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-ee-sm bg-gold px-4 py-2.5 text-primary-foreground">{m.parts.filter(p=>p.type==="file").map((p,i)=>p.type==="file"&&<img key={i} src={p.url} alt={p.filename||"Physics page"} className="mb-2 max-h-48 rounded-md"/>)}{text}</div>
+                <div dir="auto" className="min-w-0 max-w-[90%] break-words whitespace-pre-wrap rounded-2xl rounded-ee-sm bg-gold px-4 py-2.5 text-primary-foreground">{m.parts.filter(p=>p.type==="file").map((p,i)=>p.type==="file"&&<img key={i} src={p.url} alt={p.filename||"Physics page"} className="mb-2 max-h-48 rounded-md"/>)}{text}</div>
               </div>
             );
           return (
@@ -190,19 +190,19 @@ export function Chat({ level, onChange, onExit, onReset, registerLeave, solver =
         <div ref={endRef} />
       </div>
 
-      <form onSubmit={(e) => { e.preventDefault(); send(); }} className="border-t border-border bg-background/80 p-3 backdrop-blur">
+      <form onSubmit={(e) => { e.preventDefault(); send(); }} className="shrink-0 border-t border-border bg-muted/40 p-2 sm:p-3">
         <PhotoPicker photos={photos} onChange={setPhotos} disabled={busy}/>
         <div className="mt-2 flex items-end gap-2 rounded-3xl border border-input bg-card p-2 focus-within:border-primary">
           <textarea
             ref={taRef}
-            autoFocus
             dir="auto"
             rows={1}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } }}
-            placeholder="اكتب سؤالك… Type your question"
-            className="max-h-36 flex-1 resize-none bg-transparent px-3 py-2 outline-none placeholder:text-muted-foreground"
+            aria-label="سؤالك في الفيزياء"
+            placeholder="اكتب سؤالك في الفيزياء…"
+            className="min-w-0 max-h-36 flex-1 resize-none text-base bg-transparent px-3 py-2 outline-none placeholder:text-muted-foreground"
           />
           {busy ? (
             <Button type="button" onClick={stop} aria-label="Stop" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary">
