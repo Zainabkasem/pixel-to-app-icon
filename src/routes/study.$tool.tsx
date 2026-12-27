@@ -4,6 +4,7 @@ import { formulaCatalogueOptions } from '@/lib/study/catalogue.functions';
 import { SCHOOL_GRADES, type SchoolGrade } from '@/lib/study/catalogue';
 const titles:Record<string,string>={home:'Study Dashboard',chat:'Physics Chat',solver:'Photo Physics Solver',formulas:'Formula Vault',quiz:'Quiz Challenge',focus:'Focus Sessions',rewards:'Stars & Scientist Badges'};
 export const Route=createFileRoute('/study/$tool')({
+ staticData:{sitemap:false},
  validateSearch: (search: Record<string, unknown>): { grade?: SchoolGrade | 'all' | undefined; q?: string; chapter?: string; verified?: boolean } => ({
   grade: search['grade'] === 'all' || SCHOOL_GRADES.includes(search['grade'] as SchoolGrade) ? search['grade'] as SchoolGrade | 'all' : undefined,
   q: typeof search['q'] === 'string' ? search['q'] : '',

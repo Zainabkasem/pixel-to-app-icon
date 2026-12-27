@@ -128,7 +128,7 @@ export function Chat({ level, onChange, onExit, onReset, registerLeave, solver =
 
   return (
     <section className="chat-panel mx-auto flex max-w-3xl flex-col">
-      <header className="flex shrink-0 items-center gap-2 border-b border-border bg-muted/60 px-3 py-2 sm:px-4 sm:py-3">
+      <header className="flex shrink-0 items-center gap-2 border-b border-border bg-background/80 px-3 py-2 backdrop-blur sm:px-4 sm:py-3">
         <img src={logo.url} alt="Zophysics" className="h-10 w-10 rounded-full" />
         <div className="min-w-0 flex-1">
           <p className="font-display text-lg font-bold leading-none text-primary">Zophysics <span className="ms-1 rounded-full bg-secondary px-2 py-0.5 font-sans text-[10px] font-medium text-primary">مجاني · Free</span></p>
@@ -190,7 +190,7 @@ export function Chat({ level, onChange, onExit, onReset, registerLeave, solver =
         <div ref={endRef} />
       </div>
 
-      <form onSubmit={(e) => { e.preventDefault(); send(); }} className="shrink-0 border-t border-border bg-muted/40 p-2 sm:p-3">
+      <form onSubmit={(e) => { e.preventDefault(); send(); }} className="shrink-0 border-t border-border bg-background/80 p-2 backdrop-blur sm:p-3">
         <PhotoPicker photos={photos} onChange={setPhotos} disabled={busy}/>
         <div className="mt-2 flex items-end gap-2 rounded-3xl border border-input bg-card p-2 focus-within:border-primary">
           <textarea

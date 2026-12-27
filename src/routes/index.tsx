@@ -7,12 +7,13 @@ import { Button } from '@/components/ui/button';
 import { PENDING_OATH_KEY, resolveOath } from '@/lib/ai/lesson-session';
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "Zophysics — Your AI Physics Study Buddy" },
-      { name: "description", content: "Learn physics with Zophysics: an AI tutor aligned with Iraqi textbooks from 1st Intermediate to university." },
-      { property: "og:title", content: "Zophysics — Your AI Physics Study Buddy" },
-      { property: "og:description", content: "AI physics tutor aligned with Iraqi textbooks, from middle school to university." },
+      { title: "Zophysics | رفيقك الذكي لدراسة الفيزياء في العراق" },
+      { name: "description", content: "تعلّم الفيزياء مجاناً مع زوفيزكس: شرح الدروس، حل المسائل بالصور، بنك القوانين، اختبارات وجلسات تركيز لطلاب العراق من المتوسطة إلى الجامعة." },
+      { property: "og:title", content: "Zophysics | رفيقك الذكي لدراسة الفيزياء في العراق" },
+      { property: "og:description", content: "تعلّم الفيزياء مجاناً مع زوفيزكس: شرح الدروس، حل المسائل بالصور، بنك القوانين، اختبارات وجلسات تركيز لطلاب العراق من المتوسطة إلى الجامعة." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -53,9 +54,9 @@ function Splash({ onStart }: { onStart: () => void }) {
     <section className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center px-6 py-10 text-center">
       <img src={logo.url} alt="Zophysics logo" className="w-48 rounded-full animate-float shadow-glow sm:w-72" />
       <div className="mt-4 space-y-3 animate-rise">
-        <p dir="rtl" className="text-xl font-bold leading-relaxed text-primary">
+        <h1 dir="rtl" className="text-xl font-bold leading-relaxed text-primary">
           أهلاً بك في زوفيزكس! رفيقك الذكي لدراسة الفيزياء خطوة بخطوة 🌟
-        </p>
+        </h1>
         <p className="font-display text-lg text-muted-foreground">
           Welcome to Zophysics — your smart physics study companion.
         </p>

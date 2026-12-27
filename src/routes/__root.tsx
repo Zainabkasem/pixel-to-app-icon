@@ -74,6 +74,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  staticData: { sitemap: false },
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
@@ -81,10 +82,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" },
-      { title: "Zophysics — AI Physics Tutor" },
-      { name: "description", content: "Your friendly AI physics study buddy, aligned with the Iraqi curriculum." },
-      { property: "og:title", content: "Zophysics — AI Physics Tutor" },
-      { property: "og:description", content: "Your friendly AI physics study buddy, aligned with the Iraqi curriculum." },
+      { title: "Zophysics | رفيقك الذكي لدراسة الفيزياء في العراق" },
+      { name: "description", content: "تعلّم الفيزياء مجاناً مع زوفيزكس: شرح الدروس، حل المسائل بالصور، بنك القوانين، اختبارات وجلسات تركيز لطلاب العراق من المتوسطة إلى الجامعة." },
+      { property: "og:title", content: "Zophysics | رفيقك الذكي لدراسة الفيزياء في العراق" },
+      { property: "og:description", content: "تعلّم الفيزياء مجاناً مع زوفيزكس: شرح الدروس، حل المسائل بالصور، بنك القوانين، اختبارات وجلسات تركيز لطلاب العراق من المتوسطة إلى الجامعة." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },

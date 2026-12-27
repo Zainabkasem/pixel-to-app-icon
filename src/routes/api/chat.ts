@@ -30,6 +30,7 @@ Reply in the language the student writes in (Arabic or English). Write math with
 }
 
 export const Route = createFileRoute("/api/chat")({
+  staticData: { sitemap: false },
   server: {
     handlers: {
       POST: async ({ request }) => {
